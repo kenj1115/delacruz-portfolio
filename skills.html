@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services & Background | Kenji Dela Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/css/orange.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Kenji Dela Cruz</b>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Work</a></li><li><a href="skills.html" class="on">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+
+<header id="hero" style="padding:28px 0 0;">
+<div class="wrap">
+<div class="meta3 lab"><span>Services<br>offered</span><span>Background<br>& training</span><span>Tech<br>stack</span></div>
+<div class="hg">
+<div>
+<h1>Services<br><span class="o">&amp;<i class="sq"></i></span></h1>
+<p style="max-width:34em;margin:0 0 40px;">Full-stack web development, UI/UX design, databases, REST APIs, game development, and graphic design — built end to end, with no shortcuts.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section id="services">
+<div class="wrap">
+<div class="tri">
+<div>
+<h2>Services</h2>
+<ol class="rows">
+<li><span><b>01</b>Full-stack web apps</span><em>+</em></li>
+<li><span><b>02</b>UI/UX design</span><em>+</em></li>
+<li><span><b>03</b>Database design</span><em>+</em></li>
+<li><span><b>04</b>REST API development</span><em>+</em></li>
+<li><span><b>05</b>Game development</span><em>+</em></li>
+<li><span><b>06</b>Graphic design</span><em>+</em></li>
+</ol>
+</div>
+<div class="man">
+<h2>How I work</h2>
+<p>Good software starts with a plan.</p>
+<p>I design the database first.<br>I build the screens next.<br>I ship it and keep refining.</p>
+<p style="font-style:italic">No shortcuts.<br>Just working software.</p>
+</div>
+<div>
+<h2>Tech stack</h2>
+<ul class="rows stack">
+<li>PHP</li><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>PostgreSQL / MySQL</li><li>Pygame</li><li>Figma</li><li>C++</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="background" class="bk">
+<div class="wrap">
+<div>
+<h2>Education</h2>
+<b>BS Information Technology</b><small>Gordon College, Olongapo City. Expected July 2028.</small>
+<b>STEM</b><small>Columban College, Inc., Olongapo City. Graduated 2024.</small>
+</div>
+<div>
+<h2>Training</h2>
+<ul class="cl">
+<li><em>2026</em>CCNA: Introduction to Networks, Cisco Networking Academy</li>
+<li><em>2026</em>Visual Graphic Design NC III, TESDA</li>
+<li><em>2026</em>GDAP Academic Roadshow, Game Developers Association of the Philippines</li>
+<li><em>2025</em>AWS One Cloud, One Community, AWS Cloud Club</li>
+<li><em>2025</em>Civil Welfare Training Service, NSTP</li>
+<li><em>2024</em>Unlocking Creativity: Figma Basics and Beyond, ByteWise Matrix</li>
+</ul>
+</div>
+</div>
+</section>
+
+<div class="ft" style="margin-top:60px;"><span>© 2026 Kenji Ramos Dela Cruz</span><span class="bc" aria-hidden="true"></span><span class="badge" aria-hidden="true">KD</span></div>
+
+<script>
+(function(){
+var form=document.getElementById('cform'),note=document.getElementById('cnote');
+if(!form)return;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+var fd=new FormData(form),data={name:fd.get('name'),email:fd.get('email'),subject:fd.get('subject')||'Portfolio inquiry',message:fd.get('message')};
+note.textContent='Sending…';
+try{
+var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+if(res.ok){note.textContent="Message sent! I'll get back to you soon.";form.reset();}else{throw new Error('Submission failed');}
+}catch(err){note.textContent='Could not send. Email kenjidelacruz095@gmail.com directly.';console.error(err);}
+});
+})();
+</script>
+</body>
+</html>

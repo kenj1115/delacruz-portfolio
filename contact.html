@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Kenji Dela Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/css/orange.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Kenji Dela Cruz</b>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Work</a></li><li><a href="skills.html">Services</a></li><li><a href="contact.html" class="on">Contact</a></li></ul></div></nav>
+
+<header id="hero" style="padding:28px 0 0;">
+<div class="wrap">
+<div class="meta3 lab"><span>Let’s<br>build</span><span>Something<br>bold</span><span>Get in<br>touch</span></div>
+<div class="hg">
+<div>
+<h1>Contact</h1>
+<p style="max-width:34em;margin:0 0 40px;">Have a project in mind? I’m always open to new challenges and hands-on projects.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section id="contact">
+<div class="wrap">
+<div class="cg">
+<div class="lb"><span>Let’s build something bold.</span></div>
+<div>
+<h2>Have a project in mind?</h2>
+<p style="max-width:26em;margin:0 0 6px">I’m always open to new challenges and hands-on projects.</p>
+</div>
+<ul class="cl2">
+<li><span>@</span><a href="mailto:kenjidelacruz095@gmail.com">kenjidelacruz095@gmail.com</a></li>
+<li><span>T</span><a href="tel:+639813301001">+63 981 330 1001</a></li>
+<li><span>fb</span><a href="https://www.facebook.com/kenji.delacruz.095" rel="noopener">facebook.com/kenji.delacruz.095</a></li>
+<li><span>ig</span><a href="https://www.instagram.com/kenjooooooo_/" rel="noopener">instagram.com/kenjooooooo_</a></li>
+<li><span>L</span>Olongapo City, Philippines</li>
+</ul>
+</div>
+<form class="cform" id="cform">
+<div class="row"><label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label><label>Email<input name="email" type="email" required autocomplete="email" placeholder="Your email"></label></div>
+<label>Subject<input name="subject" placeholder="Project type or inquiry"></label>
+<label>Message<textarea name="message" required placeholder="Describe your project..."></textarea></label>
+<button type="submit">Send message</button>
+<p class="note" id="cnote" role="status"></p>
+</form>
+</div>
+</section>
+
+<div class="ft"><span>© 2026 Kenji Ramos Dela Cruz</span><span class="bc" aria-hidden="true"></span><span class="badge" aria-hidden="true">KD</span></div>
+
+<script>
+(function(){
+var form=document.getElementById('cform'),note=document.getElementById('cnote');
+if(!form)return;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+var fd=new FormData(form),data={name:fd.get('name'),email:fd.get('email'),subject:fd.get('subject')||'Portfolio inquiry',message:fd.get('message')};
+note.textContent='Sending…';
+try{
+var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+if(res.ok){note.textContent="Message sent! I'll get back to you soon.";form.reset();}else{throw new Error('Submission failed');}
+}catch(err){note.textContent='Could not send. Email kenjidelacruz095@gmail.com directly.';console.error(err);}
+});
+})();
+</script>
+</body>
+</html>

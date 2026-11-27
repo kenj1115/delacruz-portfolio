@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | Kenji Dela Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/css/orange.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Kenji Dela Cruz</b>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html" class="on">About</a></li><li><a href="projects.html">Work</a></li><li><a href="skills.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+
+<header id="hero" style="padding:28px 0 0;">
+<div class="wrap">
+<div class="meta3 lab"><span>BSIT student<br>Full-stack developer</span><span>Based in<br>Olongapo City</span><span>Available for<br>new projects</span></div>
+<div class="hg">
+<div>
+<h1>About<br><span class="o">me<i class="sq"></i></span></h1>
+<div class="abt" style="grid-template-columns:1fr;">
+<div>
+<h2>About me</h2>
+<p>Hi! I’m Kenji, a BSIT student at Gordon College in Olongapo City. I like working where code and design meet: a PostgreSQL schema one hour, a Figma wireframe the next.</p>
+<p>I plan a project fully, build it alone if I have to, and ship it. When I work with others, I lead the team and keep the code clean. Away from the screen I read manhwa, watch anime, dance with a folk dance troupe, and stop to look at the moon whenever it’s full.</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section style="padding:56px 0;background:var(--cr2);">
+<div class="wrap">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;">
+<div style="position:relative;padding-top:10px;"><span style="font:700 1.2rem var(--d);text-transform:uppercase;">BSIT</span><span style="font:700 0.7rem var(--m);text-transform:uppercase;">Gordon College · Expected July 2028</span></div>
+<div style="position:relative;padding-top:10px;text-align:center;"><span style="font:700 1.2rem var(--d);text-transform:uppercase;">STEM</span><span style="font:700 0.7rem var(--m);text-transform:uppercase;">Columban College · 2024</span></div>
+<div style="position:relative;padding-top:10px;text-align:right;"><span style="font:700 1.2rem var(--d);text-transform:uppercase;">Olongapo City</span><span style="font:700 0.7rem var(--m);text-transform:uppercase;">Philippines</span></div>
+</div>
+
+<div class="cl" style="max-width:34em;">
+<li><em>Studying</em>BS Information Technology, Gordon College (expected July 2028)</li>
+<li><em>Before</em>STEM, Columban College, Inc. (2024)</li>
+<li><em>Based in</em>Olongapo City, Philippines</li>
+<li><em>Looking for</em>Hands-on experience on real projects</li>
+</div>
+</div>
+</section>
+
+<div class="ft" style="margin-top:60px;"><span>© 2026 Kenji Ramos Dela Cruz</span><span class="bc" aria-hidden="true"></span><span class="badge" aria-hidden="true">KD</span></div>
+
+<script>
+(function(){
+var form=document.getElementById('cform'),note=document.getElementById('cnote');
+if(!form)return;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+var fd=new FormData(form),data={name:fd.get('name'),email:fd.get('email'),subject:fd.get('subject')||'Portfolio inquiry',message:fd.get('message')};
+note.textContent='Sending…';
+try{
+var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+if(res.ok){note.textContent="Message sent! I'll get back to you soon.";form.reset();}else{throw new Error('Submission failed');}
+}catch(err){note.textContent='Could not send. Email kenjidelacruz095@gmail.com directly.';console.error(err);}
+});
+})();
+</script>
+</body>
+</html>

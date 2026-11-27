@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work | Kenji Dela Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/css/orange.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Kenji Dela Cruz</b>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html" class="on">Work</a></li><li><a href="skills.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+
+<header id="hero" style="padding:28px 0 0;">
+<div class="wrap">
+<div class="meta3 lab"><span>Selected<br>work</span><span>Two<br>projects</span><span>End to<br>end</span></div>
+<div class="hg">
+<div>
+<h1>Work</h1>
+<p class="pintro" style="max-width:34em;margin:0 0 40px;">Two things I’ve built end to end: a tourism platform I made alone, and a game I led a team of four to finish.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section id="projects">
+<div class="wrap">
+<a class="back" href="index.html">Back to home</a>
+<h1 style="font:400 clamp(4rem,13vw,8.5rem)/0.9 var(--d);text-transform:uppercase;margin:0 0 14px;">Projects</h1>
+<article class="proj">
+<div class="meta">January – May 2026<br>Application Development and Emerging Technologies<br>Solo full-stack developer</div>
+<div>
+<h3 style="font:400 2.4rem / 1 var(--d);text-transform:uppercase;margin:0 0 4px;">GapoGO</h3>
+<p class="sub">A smart tourism web platform for Olongapo City</p>
+<ul>
+<li>Built the whole system alone: planning, database design and deployment.</li>
+<li>Combined an interactive GIS map, a weather forecast and an AI recommendation engine. Itineraries generate in under 3 seconds through dynamic route optimization.</li>
+<li>Wrote a responsive frontend and a PostgreSQL backend in PHP and JavaScript, with role-based access on 3 tiers, aligned with the UN SDGs.</li>
+</ul>
+<ul class="tags"><li>PHP</li><li>JavaScript</li><li>PostgreSQL</li><li>GIS mapping</li><li>UI/UX</li></ul>
+</div>
+</article>
+<article class="proj">
+<div class="meta">October – December 2025<br>Data Structures and Algorithms<br>Team leader and lead developer</div>
+<div>
+<h3 style="font:400 2.4rem / 1 var(--d);text-transform:uppercase;margin:0 0 4px;">Apoy ni Joshua, Tubig ni Julia</h3>
+<p class="sub">A 2D platformer game in Python, built by a team of 4</p>
+<ul>
+<li>Structured the game with object-oriented code to manage 5+ real-time event loops and multi-state menus.</li>
+<li>Wrote a procedural level generator that parses grid layouts into randomized tile-maps with platforms, pressure plates and enemies.</li>
+<li>Built custom physics for gravity, momentum sliding and wall-jumping, with bounding-box collision, running at a steady 60 FPS.</li>
+</ul>
+<ul class="tags"><li>Python</li><li>Pygame</li><li>OOP</li><li>Procedural generation</li></ul>
+</div>
+</article>
+<div class="pnext"><p>Want to work together? <a href="contact.html" style="color:var(--or);text-decoration:underline;">Contact me</a>.</p></div>
+</div>
+</section>
+
+<div class="ft" style="margin-top:60px;"><span>© 2026 Kenji Ramos Dela Cruz</span><span class="bc" aria-hidden="true"></span><span class="badge" aria-hidden="true">KD</span></div>
+
+<script>
+(function(){
+var form=document.getElementById('cform'),note=document.getElementById('cnote');
+if(!form)return;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+var fd=new FormData(form),data={name:fd.get('name'),email:fd.get('email'),subject:fd.get('subject')||'Portfolio inquiry',message:fd.get('message')};
+note.textContent='Sending…';
+try{
+var res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+if(res.ok){note.textContent="Message sent! I'll get back to you soon.";form.reset();}else{throw new Error('Submission failed');}
+}catch(err){note.textContent='Could not send. Email kenjidelacruz095@gmail.com directly.';console.error(err);}
+});
+})();
+</script>
+</body>
+</html>
